@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour toi ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(135deg,#ff6b81,#ff9a9e);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial, sans-serif;
+overflow:hidden;
+}
+
+/* Texte */
+.message{
+color:white;
+font-size:32px;
+text-align:center;
+font-weight:bold;
+animation: zoom 2s ease-in-out infinite alternate;
+z-index:10;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+/* Cœurs */
+.heart{
+position:absolute;
+color:#fff;
+font-size:20px;
+animation: fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="message">
+❤️ Je t’aime ❤️ <br>
+Pour toujours et à jamais 💕
+</div>
+
+<script>
+function createHeart(){
+const heart = document.createElement("div");
+heart.innerHTML = "❤️";
+heart.classList.add("heart");
+
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = (15 + Math.random()*25) + "px";
+heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=> heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
